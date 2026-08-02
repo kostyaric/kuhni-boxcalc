@@ -170,6 +170,7 @@
                             <appVersion>${jpackage.version}</appVersion>
                             <vendor>${project.groupId}</vendor>
                             <type>APP_IMAGE</type>
+                            <icon>${project.basedir}/src/main/resources/icons/boxcalc.ico</icon>
                             <input>${project.build.directory}/jpackage-input</input>
                             <destination>${project.build.directory}/dist</destination>
                             <mainJar>original-${project.build.finalName}.jar</mainJar>
