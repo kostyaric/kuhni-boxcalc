@@ -118,7 +118,7 @@ public class ShelfImage implements Image {
             dimText.setStyle("-fx-font-weight: bold");
         }
         else {
-            dimText.setStyle("-fx-font-weight: regular");
+            dimText.setStyle("-fx-font-weight: normal");
         }
         dimText.setLayoutX(Constants.TEXT_DIM_LINE_OFFSET * Constants.TEXT_HEIGHT);
 

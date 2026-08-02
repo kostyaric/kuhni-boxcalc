@@ -159,7 +159,7 @@ public class BoxImageBuilder {
             cornerText.setStyle("-fx-font-weight: bold");
         }
         else {
-            cornerText.setStyle("-fx-font-weight: regular");
+            cornerText.setStyle("-fx-font-weight: normal");
         }
 
         ShelfImageBuilder.addElementToImage(cornerText);
