@@ -1,0 +1,1718 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Расчет расстояния между полками</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAVYSURBVFhH7Vb7b1NlGP62ldGNiwFhWyek13PWLuvl7AbOzTEuvaxru3YXCshFHA4SE2OCoBGNPxhJjEQThZjACApeAEUNbCMoIwj+A9MfDawtFw0ZsGnc1vacx3znnK7dociKv/okT973vF/zvU+/932/cwj5HwrMr2lborKETpDlnUNEExwi5UHJin77ENFkkK6l1jN9w/ohdVX764SQPOX+j0Q+G1q/0BFGd7cHmza6sTFM6ZKtGxs3yAy7sGnal3+zwY3nNruxqtWHOYyfJ8uci5X7PxqGjg1ltlaM9WmAq3bgog0Yskk25WfyojXtX7IBP5txZo8RZHn7GGnaodHdESq0dybN2puTZgIUKNM9CENnuNTRhl9fUyF52ggMVoPv58Cfc8jk5OfMmANCPwecrwF/bDEOP18Gom0ffWLXfoPpd+EVw83EO8ZofLfttjBPme5BGLrDZZwfw7vzMHGsHDhfq0j2YHL+rCxisBpTH81F3wsaEEPHOCGkuE4QnjSP8lfY2JRNmSo7DJ3hMs6H4VfzMfHpU7KAjGT/QmGgGlMHi3BkuwZEHxojRKtm/xI8llF+mL2Z7FGmyg4qwOHDL3sLMPkwAbQEijKIJaACPlbLAjrGSFnjUrql6Vr8rWZApUyVHYbOsIbzIfYmAU6WAJc5qdFmUG6+aVslWdqER/LxVe9SEF3HGNE0L6FbGkcS+yv/wHxlqqzIZ4LhJfYAXvRZ4fGswjqvC+u8zllxrdeNbu8KdLnqoGLaH1OAORieXxVCc1ODKMAbcKLVv04m9TOZiktr3oALHmcjHE+vxhw2MC3AFOXfnbWAVAki+whwqhT4iQOG6KynqLgH6LFfko//sh3oK8CXtAS0B2QBTC4nkJoCqQnpGNaA78/S8SLtM2IY5MQpkMdwWgCb6wmI90CmAOUUTJMKsIM/KwkRBqgAtSQg4wRyF+DwYXhPAZLHy4EL1cCAPc1BSvpvZV+M26TYBQ7Jg6kxDD1+D5RzbYjuIxg/Wo4/v6vB+Dd2iV9T68D4GUc6lslvq8EfKsSpnbQH0gLYGzkIoGNISxD21GCR1Qe1JYDiSh+KLH4UWXwolkn9FMVYpR9zLe2w1K9ByLVixhTkLGChNYTAmlr0dDdg17Y12Ll1NXZuoWxB7+YW9FK7pUV8TsVFbl2N7cFaNDY1QcWm74GcS0DHMEpvwtMlwFVOHrNsrJpp6RgeLcBJsQTpJsxZgPgy2luAiRlTkBo52vWKKZApvg0PFaGvp/w/ToEsYOozSQD67cA5O9DveDgHpHsgfkiNvh7FGObSA+IHCefDtTcI8EUp8AMHDFpl2oDzCqbWqH/BARxW4fiOEmkK5LchE+Hf7prV1xCFoTOsrfXi894SuF2r0OBsRaPTjUaXG41Ol+RnksZFerBybRte6rLjg2065BuDY2Rx/UL9qGA13kqcYKLxZ5WpsmJOhX/TAmsHCs1BEF0niC4kUU8tjWWQxvSZfgjE0IUF1iDUFv/fdD/jPaG64h5/n7meCCpzZUVhpd9faA4miT7gU7HuOhXjrZ+mPsOfEXemfbatjpgC7xUa3Hd1V651V9wVXjZFkufYUWGPKTJhVObLhjxCFi1XBnOGmtMaY4mj7K2Eh40JtopRoWFZ9P6jP9O196BjBeEZQywRMkXjzRqguPS2MI8y089Gus7cSG5l7gv1dC/jSOITcmm2n2IytLH4SlMk/iMbSSaZaPJ7ZiRxwDTCH2Ci/AFTVLIPIzuSeJ+J8b+xUf46E03uY0b4D8mp2Xa/DO31SYspkvBVxBItxki8hgB5uZCJJoL66JRVfP4fs8A/QgD4KGgyU1YAAAAASUVORK5CYII=">
+    <style>
+        :root {
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #252525;
+            background: #eef0f4;
+            font-synthesis: none;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            min-width: 320px;
+            min-height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow: hidden;
+        }
+
+        button,
+        input,
+        textarea {
+            font: inherit;
+        }
+
+        .app {
+            display: grid;
+            grid-template-rows: minmax(0, 1fr);
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            background: #f5f5f5;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) clamp(310px, 24vw, 370px);
+            min-height: 0;
+        }
+
+        .drawing-pane {
+            position: relative;
+            display: flex;
+            min-width: 0;
+            min-height: 0;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            border-right: 1px solid #c8c8c8;
+            background: #f2f2f2;
+        }
+
+        .drawing-surface {
+            display: block;
+            flex: 0 0 auto;
+            width: min(100%, 650px);
+            max-width: 100%;
+            height: auto;
+            max-height: 100%;
+            aspect-ratio: 550 / 780;
+            border-radius: 4px;
+            background: #fff;
+            box-shadow: 0 1px 5px rgb(0 0 0 / 8%);
+        }
+
+        .copy-button {
+            position: absolute;
+            z-index: 1;
+            top: 12px;
+            right: 12px;
+            min-height: 32px;
+            padding: 4px 10px;
+            border-color: #969696;
+            background: rgb(255 255 255 / 92%);
+            box-shadow: 0 1px 4px rgb(0 0 0 / 14%);
+            font-size: 13px;
+        }
+
+        .copy-button:disabled {
+            opacity: 0.55;
+            cursor: default;
+        }
+
+        .controls-pane {
+            min-width: 0;
+            min-height: 0;
+            padding: 22px 20px 18px;
+            overflow: auto;
+            background: #f7f7f7;
+        }
+
+        .controls-form {
+            display: flex;
+            min-height: 100%;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .field-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 102px;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .field-row label,
+        .panel-thickness-label {
+            font-size: 17px;
+            line-height: 1.25;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            min-width: 0;
+            height: 40px;
+            padding: 6px 10px;
+            border: 1px solid #b7b7b7;
+            border-radius: 5px;
+            background: #fff;
+            color: #292929;
+        }
+
+        .checkbox-row,
+        .radio-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-row {
+            justify-content: flex-end;
+            font-size: 17px;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            accent-color: #087cba;
+        }
+
+        .panel-thickness {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 102px;
+            gap: 12px;
+        }
+
+        .panel-thickness-label {
+            padding: 6px 0 0;
+        }
+
+        .radio-group {
+            display: grid;
+            gap: 13px;
+        }
+
+        .radio-row {
+            font-size: 16px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 78px;
+            padding: 10px 12px;
+            resize: vertical;
+            border: 1px solid #b7b7b7;
+            border-radius: 5px;
+            background: #fff;
+            color: #292929;
+            line-height: 1.45;
+        }
+
+        textarea::placeholder {
+            color: #777;
+        }
+
+        .distances-field {
+            min-height: 210px;
+            flex: 1 1 260px;
+        }
+
+        .formula-field {
+            flex: 0 0 82px;
+        }
+
+        input:focus-visible,
+        textarea:focus-visible,
+        button:focus-visible {
+            outline: 3px solid rgb(0 145 210 / 28%);
+            outline-offset: 1px;
+            border-color: #0787c1;
+        }
+
+        .form-status {
+            min-height: 22px;
+            margin: -8px 0 -4px;
+            color: #a1261e;
+            font-size: 13px;
+            line-height: 1.3;
+        }
+
+        .form-status[data-kind="success"] {
+            color: #1c6b31;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        button {
+            min-height: 40px;
+            padding: 7px 15px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            background: linear-gradient(#fff, #e7e7e7);
+            color: #303030;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: linear-gradient(#fff, #dedede);
+        }
+
+        button:active {
+            background: #d8d8d8;
+        }
+
+        .primary-button {
+            border-color: #0787c1;
+            box-shadow: inset 0 0 0 1px #65c8ee;
+        }
+
+        @media (max-width: 800px) {
+            body {
+                overflow: auto;
+            }
+
+            .app {
+                height: auto;
+                min-height: 100vh;
+                min-height: 100dvh;
+            }
+
+            .workspace {
+                grid-template-columns: 1fr;
+                grid-template-rows: minmax(360px, 100vh) auto;
+                grid-template-rows: minmax(360px, 100dvh) auto;
+            }
+
+            .drawing-pane {
+                border-right: 0;
+                border-bottom: 1px solid #c8c8c8;
+            }
+
+            .controls-pane {
+                min-height: 610px;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .drawing-pane {
+                padding: 10px;
+            }
+
+            .copy-button {
+                top: 8px;
+                right: 8px;
+            }
+
+            .controls-pane {
+                padding: 18px 14px;
+            }
+
+            .field-row,
+            .panel-thickness {
+                grid-template-columns: minmax(0, 1fr) 92px;
+            }
+        }
+
+        @media print {
+            body,
+            .app,
+            .workspace,
+            .drawing-pane {
+                display: block;
+                overflow: visible;
+                background: #fff;
+            }
+
+            .controls-pane {
+                display: none;
+            }
+
+            .copy-button {
+                display: none;
+            }
+
+            .drawing-pane {
+                padding: 0;
+                border: 0;
+            }
+
+            .drawing-surface {
+                width: 100%;
+                height: auto;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+<main class="app">
+    <section class="workspace">
+        <div class="drawing-pane">
+            <button id="copy-button" class="copy-button" type="button" disabled>Копировать</button>
+            <svg
+                id="drawing"
+                class="drawing-surface"
+                viewBox="0 0 550 780"
+                role="img"
+                aria-labelledby="drawing-title drawing-description"
+                xmlns="http://www.w3.org/2000/svg"
+            >
+                <title id="drawing-title">Схема шкафа и размерные цепочки</title>
+                <desc id="drawing-description">Схема обновляется после нажатия кнопки «Построить».</desc>
+                <rect id="canvas-background" width="550" height="780" rx="4" fill="#fff"></rect>
+                <g id="box-body-layer"></g>
+                <g id="shelves-layer"></g>
+                <g id="title-layer"></g>
+            </svg>
+        </div>
+
+        <aside class="controls-pane">
+            <form id="controls-form" class="controls-form" novalidate>
+                <label class="checkbox-row">
+                    <input id="supported-horizon" type="checkbox">
+                    <span>Опорный горизонт</span>
+                </label>
+
+                <div class="field-row">
+                    <label for="item-number">Номер предмета:</label>
+                    <input id="item-number" type="text" autocomplete="off">
+                </div>
+
+                <div class="field-row">
+                    <label for="box-height">Высота шкафа:</label>
+                    <input id="box-height" type="text" inputmode="decimal" autocomplete="off">
+                </div>
+
+                <div class="panel-thickness" role="radiogroup" aria-labelledby="panel-thickness-label">
+                    <span id="panel-thickness-label" class="panel-thickness-label">Толщина ДСП:</span>
+                    <div class="radio-group">
+                        <label class="radio-row">
+                            <input type="radio" name="panel-width" value="18" checked>
+                            <span>18 мм</span>
+                        </label>
+                        <label class="radio-row">
+                            <input type="radio" name="panel-width" value="16">
+                            <span>16 мм</span>
+                        </label>
+                    </div>
+                </div>
+
+                <textarea
+                    id="shelf-distances"
+                    class="distances-field"
+                    aria-label="Расстояния до полок от верха"
+                    placeholder="Расстояния до полок от верха через пробел или Enter"
+                    spellcheck="false"
+                ></textarea>
+
+                <textarea
+                    id="corner-formula"
+                    class="formula-field"
+                    aria-label="Расчет уголков"
+                    placeholder="Расчет уголков"
+                    spellcheck="false"
+                ></textarea>
+
+                <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+
+                <div class="actions">
+                    <button id="clear-button" type="button">Очистить</button>
+                    <button class="primary-button" type="submit">Построить</button>
+                </div>
+            </form>
+        </aside>
+    </section>
+</main>
+
+<script>
+(() => {
+    "use strict";
+
+    const SVG_NS = "http://www.w3.org/2000/svg";
+
+    const Constants = Object.freeze({
+        TITLE: "Расчет расстояния между полками",
+        CANVAS_WIDTH: 550,
+        CANVAS_HEIGHT: 780,
+        MAX_CANVAS_HEIGHT: 920,
+        EXPORT_PADDING: 14,
+        EXPORT_SCALE: 2,
+        PANEL_WIDTH: 20,
+        BASE_LINE_WIDTH: 4,
+        MINIMUM_DIST_BETWEEN_SHELVES: 60,
+        UNCHANGEABLE_DIST_BETWEEN_SHELVES: 80,
+        EXT_LINE_LENGTH: 90,
+        DIM_LINE_WIDTH: 2,
+        DIM_LINE_OFFSET: 10,
+        DIM_NOCK_RADIUS: 5,
+        TEXT_HEIGHT: 32,
+        TEXT_DIM_LINE_OFFSET: -2.4,
+        TEXT_WRAPPING_WIDTH: 110,
+        TEXT_BOLD: true,
+        CORNER_LENGTH: 20,
+        CORNER_LINE_WIDTH: 6,
+        CORNER_MIN_BOTTOM_OFFSET: 10,
+        CORNER_SIDE_PANEL_OFFSET: 10,
+        CORNER_TOP_OFFSET_MM: 595,
+        BOX_X: 200,
+        BOX_Y: 110,
+        BOX_WIDTH: 200,
+        BOX_HEIGHT: 600,
+        TITLE_Y: 82
+    });
+
+    const ShelfType = Object.freeze({
+        TOP: "TOP",
+        MIDDLE: "MIDDLE",
+        BOTTOM: "BOTTOM",
+        SINGLE: "SINGLE"
+    });
+
+    class AppSettings {
+        constructor() {
+            this.panelWidthMm = 18;
+        }
+    }
+
+    class SvgRenderer {
+        constructor(svg) {
+            this.svg = svg;
+        }
+
+        createElement(tagName, attributes = {}, text = "") {
+            const element = this.svg.ownerDocument.createElementNS(SVG_NS, tagName);
+            for (const [name, value] of Object.entries(attributes)) {
+                if (value !== undefined && value !== null) {
+                    element.setAttribute(name, String(value));
+                }
+            }
+            if (text !== "") {
+                element.textContent = text;
+            }
+            return element;
+        }
+
+        append(layer, tagName, attributes = {}, text = "") {
+            const element = this.createElement(tagName, attributes, text);
+            layer.append(element);
+            return element;
+        }
+
+        clear(layer) {
+            layer.replaceChildren();
+        }
+    }
+
+    class DrawingViewport {
+        constructor(container, surface) {
+            this.container = container;
+            this.surface = surface;
+            this.window = surface.ownerDocument.defaultView;
+            this.resize = this.resize.bind(this);
+        }
+
+        initialize() {
+            this.resize();
+            this.window.requestAnimationFrame(this.resize);
+            this.window.addEventListener("resize", this.resize, { passive: true });
+
+            if (this.window.ResizeObserver) {
+                this.resizeObserver = new this.window.ResizeObserver(this.resize);
+                this.resizeObserver.observe(this.container);
+            }
+        }
+
+        resize() {
+            const style = this.window.getComputedStyle(this.container);
+            const horizontalPadding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+            const verticalPadding = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+            const availableWidth = this.container.clientWidth - horizontalPadding;
+            const availableHeight = this.container.clientHeight - verticalPadding;
+
+            if (!(availableWidth > 0) || !(availableHeight > 0)) {
+                return;
+            }
+
+            const scale = Math.min(
+                availableWidth / Constants.CANVAS_WIDTH,
+                availableHeight / Constants.CANVAS_HEIGHT,
+                Constants.MAX_CANVAS_HEIGHT / Constants.CANVAS_HEIGHT
+            );
+            this.surface.style.width = `${Math.floor(Constants.CANVAS_WIDTH * scale)}px`;
+            this.surface.style.height = `${Math.floor(Constants.CANVAS_HEIGHT * scale)}px`;
+        }
+    }
+
+    class DrawingClipboard {
+        constructor(svg, contentLayers) {
+            this.svg = svg;
+            this.contentLayers = contentLayers;
+            this.window = svg.ownerDocument.defaultView;
+        }
+
+        copy() {
+            const clipboard = this.window.navigator?.clipboard;
+            const ClipboardItemClass = this.window.ClipboardItem;
+            if (!clipboard?.write || !ClipboardItemClass) {
+                return Promise.reject(new Error(
+                    "Этот браузер не поддерживает копирование изображений в буфер обмена."
+                ));
+            }
+
+            try {
+                const pngBlob = this.createPngBlob();
+                const clipboardItem = new ClipboardItemClass({ "image/png": pngBlob });
+                return clipboard.write([clipboardItem]);
+            } catch (error) {
+                return Promise.reject(error);
+            }
+        }
+
+        createPngBlob() {
+            const bounds = this.getContentBounds();
+            const padding = Constants.EXPORT_PADDING;
+            const left = Math.floor(bounds.x - padding);
+            const top = Math.floor(bounds.y - padding);
+            const right = Math.ceil(bounds.x + bounds.width + padding);
+            const bottom = Math.ceil(bounds.y + bounds.height + padding);
+            const crop = {
+                x: left,
+                y: top,
+                width: right - left,
+                height: bottom - top
+            };
+            const outputWidth = Math.ceil(crop.width * Constants.EXPORT_SCALE);
+            const outputHeight = Math.ceil(crop.height * Constants.EXPORT_SCALE);
+            const exportSvg = this.createExportSvg(crop, outputWidth, outputHeight);
+            const svgBlob = new this.window.Blob(
+                [exportSvg],
+                { type: "image/svg+xml;charset=utf-8" }
+            );
+            return this.rasterize(svgBlob, outputWidth, outputHeight);
+        }
+
+        getContentBounds() {
+            const boxes = this.contentLayers
+                .filter((layer) => layer.childElementCount > 0)
+                .map((layer) => layer.getBBox())
+                .filter((box) => box.width > 0 || box.height > 0);
+
+            if (boxes.length === 0) {
+                throw new Error("Сначала постройте изображение.");
+            }
+
+            const minX = Math.min(...boxes.map((box) => box.x));
+            const minY = Math.min(...boxes.map((box) => box.y));
+            const maxX = Math.max(...boxes.map((box) => box.x + box.width));
+            const maxY = Math.max(...boxes.map((box) => box.y + box.height));
+            return { x: minX, y: minY, width: maxX - minX, height: maxY - minY };
+        }
+
+        createExportSvg(crop, outputWidth, outputHeight) {
+            const clone = this.svg.cloneNode(true);
+            clone.querySelector("#canvas-background")?.remove();
+            clone.setAttribute("xmlns", SVG_NS);
+            clone.setAttribute("viewBox", `${crop.x} ${crop.y} ${crop.width} ${crop.height}`);
+            clone.setAttribute("width", outputWidth);
+            clone.setAttribute("height", outputHeight);
+            clone.removeAttribute("class");
+            clone.removeAttribute("style");
+
+            const background = this.svg.ownerDocument.createElementNS(SVG_NS, "rect");
+            background.setAttribute("x", crop.x);
+            background.setAttribute("y", crop.y);
+            background.setAttribute("width", crop.width);
+            background.setAttribute("height", crop.height);
+            background.setAttribute("fill", "#fff");
+            clone.insertBefore(background, clone.firstChild);
+
+            return new this.window.XMLSerializer().serializeToString(clone);
+        }
+
+        rasterize(svgBlob, width, height) {
+            return new Promise((resolve, reject) => {
+                const url = this.window.URL.createObjectURL(svgBlob);
+                const image = new this.window.Image();
+
+                image.onload = () => {
+                    try {
+                        const canvas = this.svg.ownerDocument.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const context = canvas.getContext("2d");
+                        if (!context) {
+                            throw new Error("Браузер не смог подготовить изображение для копирования.");
+                        }
+                        context.drawImage(image, 0, 0, width, height);
+                        canvas.toBlob((blob) => {
+                            this.window.URL.revokeObjectURL(url);
+                            if (blob) {
+                                resolve(blob);
+                            } else {
+                                reject(new Error("Не удалось создать PNG для копирования."));
+                            }
+                        }, "image/png");
+                    } catch (error) {
+                        this.window.URL.revokeObjectURL(url);
+                        reject(error);
+                    }
+                };
+
+                image.onerror = () => {
+                    this.window.URL.revokeObjectURL(url);
+                    reject(new Error("Не удалось подготовить изображение для копирования."));
+                };
+                image.src = url;
+            });
+        }
+    }
+
+    class GraphicImage {
+        draw() {
+            throw new Error("Метод draw() должен быть реализован в дочернем классе.");
+        }
+    }
+
+    class Dot {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            Object.freeze(this);
+        }
+    }
+
+    class AxisLine extends GraphicImage {
+        constructor(baseDot, delta, width, attributes = {}) {
+            super();
+            this.baseDot = baseDot;
+            this.delta = delta;
+            this.width = width;
+            this.attributes = attributes;
+        }
+
+        lineAttributes(x1, y1, x2, y2) {
+            return {
+                x1,
+                y1,
+                x2,
+                y2,
+                stroke: "#000",
+                "stroke-width": this.width,
+                "stroke-linecap": "butt",
+                ...this.attributes
+            };
+        }
+    }
+
+    class HLine extends AxisLine {
+        draw(renderer, layer) {
+            return renderer.append(layer, "line", this.lineAttributes(
+                this.baseDot.x,
+                this.baseDot.y,
+                this.baseDot.x + this.delta,
+                this.baseDot.y
+            ));
+        }
+    }
+
+    class VLine extends AxisLine {
+        draw(renderer, layer) {
+            return renderer.append(layer, "line", this.lineAttributes(
+                this.baseDot.x,
+                this.baseDot.y,
+                this.baseDot.x,
+                this.baseDot.y + this.delta
+            ));
+        }
+    }
+
+    class PolylineImage extends GraphicImage {
+        constructor(points, width, attributes = {}) {
+            super();
+            this.points = points;
+            this.width = width;
+            this.attributes = attributes;
+        }
+
+        draw(renderer, layer) {
+            return renderer.append(layer, "polyline", {
+                points: this.points.map((point) => `${point.x},${point.y}`).join(" "),
+                fill: "none",
+                stroke: "#000",
+                "stroke-width": this.width,
+                "stroke-linecap": "square",
+                "stroke-linejoin": "miter",
+                ...this.attributes
+            });
+        }
+    }
+
+    class RectangleImage extends GraphicImage {
+        constructor(x, y, width, height, attributes = {}) {
+            super();
+            Object.assign(this, { x, y, width, height, attributes });
+        }
+
+        draw(renderer, layer) {
+            return renderer.append(layer, "rect", {
+                x: this.x,
+                y: this.y,
+                width: this.width,
+                height: this.height,
+                fill: "#fff",
+                stroke: "#000",
+                "stroke-width": Constants.BASE_LINE_WIDTH,
+                rx: 1.5,
+                ...this.attributes
+            });
+        }
+    }
+
+    class CircleImage extends GraphicImage {
+        constructor(center, radius, attributes = {}) {
+            super();
+            this.center = center;
+            this.radius = radius;
+            this.attributes = attributes;
+        }
+
+        draw(renderer, layer) {
+            return renderer.append(layer, "circle", {
+                cx: this.center.x,
+                cy: this.center.y,
+                r: this.radius,
+                fill: "#000",
+                ...this.attributes
+            });
+        }
+    }
+
+    class TextImage extends GraphicImage {
+        constructor(x, y, value, attributes = {}) {
+            super();
+            Object.assign(this, { x, y, value, attributes });
+        }
+
+        draw(renderer, layer) {
+            return renderer.append(layer, "text", {
+                x: this.x,
+                y: this.y,
+                fill: "#000",
+                "font-family": "Segoe UI, Arial, sans-serif",
+                ...this.attributes
+            }, this.value);
+        }
+    }
+
+    class CornerImage extends GraphicImage {
+        constructor(baseDot, deltaX, deltaY) {
+            super();
+            this.baseDot = baseDot;
+            this.deltaX = deltaX;
+            this.deltaY = deltaY;
+        }
+
+        draw(renderer, layer) {
+            new PolylineImage([
+                new Dot(this.baseDot.x, this.baseDot.y + this.deltaY),
+                this.baseDot,
+                new Dot(this.baseDot.x + this.deltaX, this.baseDot.y)
+            ], Constants.CORNER_LINE_WIDTH).draw(renderer, layer);
+        }
+    }
+
+    class Shelf {
+        constructor(topDistance, neighbourDistance, shelfType) {
+            this.topDistance = topDistance;
+            this.neighbourDistance = neighbourDistance;
+            this.shelfType = shelfType;
+        }
+
+        createImage() {
+            throw new Error("Для типа полки не задан класс изображения.");
+        }
+    }
+
+    class TopShelf extends Shelf {
+        constructor(topDistance) {
+            super(topDistance, topDistance, ShelfType.TOP);
+        }
+
+        createImage() {
+            return new TopShelfImage();
+        }
+    }
+
+    class MiddleShelf extends Shelf {
+        constructor(topDistance, previousTop) {
+            super(topDistance, topDistance - previousTop, ShelfType.MIDDLE);
+        }
+
+        createImage() {
+            return new MiddleShelfImage();
+        }
+    }
+
+    class BottomShelf extends MiddleShelf {
+        constructor(topDistance, previousTop, bottomDistance) {
+            super(topDistance, previousTop);
+            this.bottomDistance = bottomDistance;
+            this.shelfType = ShelfType.BOTTOM;
+        }
+
+        createImage() {
+            return new BottomShelfImage();
+        }
+    }
+
+    class SingleShelf extends BottomShelf {
+        constructor(topDistance, previousTop, bottomDistance) {
+            super(topDistance, previousTop, bottomDistance);
+            this.shelfType = ShelfType.SINGLE;
+        }
+
+        createImage() {
+            return new SingleShelfImage();
+        }
+    }
+
+    class CupBoard {
+        constructor(height, shelvesDistance, basicHorizon, panelWidthMm) {
+            this.height = height;
+            this.basicHorizon = basicHorizon;
+            this.panelWidthMm = panelWidthMm;
+            this.dimensionChain = [];
+            this.shelves = this.createShelves(shelvesDistance);
+        }
+
+        createShelves(shelvesDistance) {
+            const shelfList = [];
+            const shelvesCount = shelvesDistance.length;
+            let previousTopDistance = 0;
+
+            shelvesDistance.forEach((topDistance, index) => {
+                this.dimensionChain.push(topDistance - previousTopDistance);
+
+                if (index === shelvesCount - 1) {
+                    const bottomDistance = this.height
+                        - topDistance
+                        - (this.basicHorizon ? this.panelWidthMm : 0);
+
+                    if (shelvesCount === 1) {
+                        shelfList.push(new SingleShelf(topDistance, previousTopDistance, bottomDistance));
+                    } else {
+                        shelfList.push(new BottomShelf(topDistance, previousTopDistance, bottomDistance));
+                    }
+                    this.dimensionChain.push(bottomDistance);
+                } else if (index === 0) {
+                    shelfList.push(new TopShelf(topDistance));
+                } else {
+                    shelfList.push(new MiddleShelf(topDistance, previousTopDistance));
+                }
+
+                previousTopDistance = topDistance;
+            });
+
+            return shelfList;
+        }
+    }
+
+    class CabinetGeometry {
+        constructor(supportedHorizon) {
+            const panel = Constants.PANEL_WIDTH;
+            const { BOX_X: x, BOX_Y: y, BOX_WIDTH: width, BOX_HEIGHT: height } = Constants;
+
+            this.shell = { x, y, width, height };
+            this.topPanel = {
+                x: x + panel,
+                y,
+                width: width - panel * 2,
+                height: panel
+            };
+            this.bottomPanel = supportedHorizon
+                ? { x, y: y + height - panel, width, height: panel }
+                : { x: x + panel, y: y + height - panel, width: width - panel * 2, height: panel };
+            this.leftPanel = {
+                x,
+                y,
+                width: panel,
+                height: supportedHorizon ? height - panel : height
+            };
+            this.rightPanel = {
+                x: x + width - panel,
+                y,
+                width: panel,
+                height: supportedHorizon ? height - panel : height
+            };
+        }
+    }
+
+    class ShelfImage extends GraphicImage {
+        setRealNeighbourDistance(distance) {
+            this.realNeighbourDistance = distance;
+        }
+
+        setBaseDot(dot) {
+            this.baseDot = dot;
+        }
+
+        setTopDot(dot) {
+            this.topDot = dot;
+        }
+
+        drawShelfBody(renderer, layer, geometry) {
+            const topPanel = geometry.topPanel;
+            new RectangleImage(
+                topPanel.x,
+                this.baseDot.y - Constants.PANEL_WIDTH / 2,
+                topPanel.width,
+                Constants.PANEL_WIDTH
+            ).draw(renderer, layer);
+        }
+
+        drawExtensionLine(renderer, layer, dot) {
+            new HLine(dot, Constants.EXT_LINE_LENGTH, Constants.DIM_LINE_WIDTH).draw(renderer, layer);
+        }
+
+        drawDimensionLine(renderer, layer, startDot, endDot) {
+            const x = startDot.x + Constants.EXT_LINE_LENGTH - Constants.DIM_LINE_OFFSET;
+            new VLine(
+                new Dot(x, startDot.y),
+                endDot.y - startDot.y,
+                Constants.DIM_LINE_WIDTH
+            ).draw(renderer, layer);
+            new CircleImage(new Dot(x, startDot.y), Constants.DIM_NOCK_RADIUS).draw(renderer, layer);
+            new CircleImage(new Dot(x, endDot.y), Constants.DIM_NOCK_RADIUS).draw(renderer, layer);
+        }
+
+        drawText(renderer, layer, startDot, endDot, distance) {
+            const dimensionLineX = startDot.x
+                + Constants.EXT_LINE_LENGTH
+                - Constants.DIM_LINE_OFFSET;
+            const textX = dimensionLineX
+                + Constants.TEXT_WRAPPING_WIDTH / 2
+                + Constants.TEXT_DIM_LINE_OFFSET * Constants.TEXT_HEIGHT;
+            const y = (startDot.y + endDot.y) / 2;
+            new TextImage(textX, y, formatDimension(distance), {
+                "font-size": Constants.TEXT_HEIGHT,
+                "font-weight": Constants.TEXT_BOLD ? 700 : 400,
+                "text-anchor": "middle",
+                "dominant-baseline": "central",
+                transform: `rotate(-90 ${textX} ${y})`
+            }).draw(renderer, layer);
+        }
+
+        draw(renderer, layer, geometry) {
+            this.drawShelfBody(renderer, layer, geometry);
+            this.drawExtensionLine(renderer, layer, this.baseDot);
+            this.drawDimensionLine(renderer, layer, this.baseDot, this.topDot);
+            this.drawText(renderer, layer, this.baseDot, this.topDot, this.realNeighbourDistance);
+        }
+    }
+
+    class TopShelfImage extends ShelfImage {
+        draw(renderer, layer, geometry) {
+            super.draw(renderer, layer, geometry);
+            this.drawExtensionLine(renderer, layer, this.topDot);
+        }
+    }
+
+    class MiddleShelfImage extends ShelfImage {}
+
+    class BottomShelfImage extends ShelfImage {
+        setBottomDot(dot) {
+            this.bottomDot = dot;
+        }
+
+        setRealBottomDistance(distance) {
+            this.realBottomDistance = distance;
+        }
+
+        draw(renderer, layer, geometry) {
+            super.draw(renderer, layer, geometry);
+            this.drawExtensionLine(renderer, layer, this.bottomDot);
+            this.drawDimensionLine(renderer, layer, this.bottomDot, this.baseDot);
+            this.drawText(renderer, layer, this.bottomDot, this.baseDot, this.realBottomDistance);
+        }
+    }
+
+    class SingleShelfImage extends BottomShelfImage {
+        draw(renderer, layer, geometry) {
+            super.draw(renderer, layer, geometry);
+            this.drawExtensionLine(renderer, layer, this.topDot);
+        }
+    }
+
+    class ShelfImageBuilder {
+        constructor(renderer, layer, geometry) {
+            this.renderer = renderer;
+            this.layer = layer;
+            this.geometry = geometry;
+        }
+
+        buildShelfImage(modelShelf, topDistance, neighbourDistance) {
+            const imageShelf = modelShelf.createImage();
+            imageShelf.setRealNeighbourDistance(modelShelf.neighbourDistance);
+            imageShelf.setBaseDot(this.createBaseDot(topDistance));
+            imageShelf.setTopDot(this.createTopDot(topDistance, neighbourDistance));
+
+            if (modelShelf.shelfType === ShelfType.BOTTOM || modelShelf.shelfType === ShelfType.SINGLE) {
+                imageShelf.setBottomDot(this.createBottomDot());
+                imageShelf.setRealBottomDistance(modelShelf.bottomDistance);
+            }
+            imageShelf.draw(this.renderer, this.layer, this.geometry);
+        }
+
+        buildShelvesImages(shelves, dimensionChain, verticalScale) {
+            const imageChain = ShelfImageBuilder.createImageDimensionChain(dimensionChain, verticalScale);
+            let topImageDistance = 0;
+
+            shelves.forEach((shelf, index) => {
+                const neighbourImageDistance = imageChain[index];
+                topImageDistance += neighbourImageDistance;
+                this.buildShelfImage(shelf, topImageDistance, neighbourImageDistance);
+            });
+        }
+
+        createBaseDot(topDistance) {
+            const topPanel = this.geometry.topPanel;
+            return new Dot(topPanel.x + topPanel.width, topPanel.y + topDistance);
+        }
+
+        createTopDot(topDistance, neighbourDistance) {
+            const topPanel = this.geometry.topPanel;
+            return new Dot(
+                topPanel.x + topPanel.width,
+                topPanel.y + topDistance - neighbourDistance
+            );
+        }
+
+        createBottomDot() {
+            const rightPanel = this.geometry.rightPanel;
+            return new Dot(rightPanel.x, rightPanel.y + rightPanel.height);
+        }
+
+        static createImageDimensionChain(realChain, scale) {
+            const imageChain = [];
+            const distributionIndexes = [];
+            let distributionTail = 0;
+            let distributionLength = 0;
+
+            realChain.forEach((realDistance, index) => {
+                const imageDistance = realDistance * scale;
+                if (imageDistance < Constants.MINIMUM_DIST_BETWEEN_SHELVES) {
+                    imageChain.push(Constants.MINIMUM_DIST_BETWEEN_SHELVES);
+                    distributionTail += Constants.MINIMUM_DIST_BETWEEN_SHELVES - imageDistance;
+                } else {
+                    imageChain.push(imageDistance);
+                    if (imageDistance > Constants.UNCHANGEABLE_DIST_BETWEEN_SHELVES) {
+                        distributionIndexes.push(index);
+                        distributionLength += imageDistance;
+                    }
+                }
+            });
+
+            distributionIndexes.forEach((index, position) => {
+                const currentDistance = imageChain[index];
+                if (position === distributionIndexes.length - 1) {
+                    imageChain[index] = currentDistance - distributionTail;
+                    distributionTail = 0;
+                } else {
+                    const currentDelta = distributionTail / distributionLength * currentDistance;
+                    imageChain[index] = currentDistance - currentDelta;
+                    distributionTail -= currentDelta;
+                    distributionLength -= currentDistance;
+                }
+            });
+
+            return imageChain;
+        }
+    }
+
+    class ExpressionEvaluator {
+        evaluate(expression) {
+            this.tokens = this.tokenize(expression);
+            this.position = 0;
+            const value = this.parseExpression();
+            this.expect("eof");
+            if (!Number.isFinite(value)) {
+                throw new Error("Результат расчета уголков должен быть конечным числом.");
+            }
+            return value;
+        }
+
+        tokenize(expression) {
+            const source = expression.replaceAll("×", "*").replaceAll("÷", "/");
+            const tokens = [];
+            let index = 0;
+
+            while (index < source.length) {
+                const rest = source.slice(index);
+                const whitespace = rest.match(/^\s+/);
+                if (whitespace) {
+                    index += whitespace[0].length;
+                    continue;
+                }
+
+                const number = rest.match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
+                if (number) {
+                    const value = Number(number[0]);
+                    tokens.push({ type: "number", value });
+                    index += number[0].length;
+                    continue;
+                }
+
+                const identifier = rest.match(/^[A-Za-z_][A-Za-z0-9_]*/);
+                if (identifier) {
+                    tokens.push({ type: "identifier", value: identifier[0] });
+                    index += identifier[0].length;
+                    continue;
+                }
+
+                const symbol = source[index];
+                if ("+-*/%^(),".includes(symbol)) {
+                    tokens.push({ type: symbol, value: symbol });
+                    index += 1;
+                    continue;
+                }
+
+                throw new Error(`Недопустимый символ в расчете уголков: «${symbol}».`);
+            }
+
+            tokens.push({ type: "eof" });
+            return tokens;
+        }
+
+        current() {
+            return this.tokens[this.position];
+        }
+
+        accept(type) {
+            if (this.current().type !== type) {
+                return false;
+            }
+            this.position += 1;
+            return true;
+        }
+
+        expect(type) {
+            if (!this.accept(type)) {
+                throw new Error("Проверьте выражение в поле «Расчет уголков».");
+            }
+        }
+
+        parseExpression() {
+            let value = this.parseTerm();
+            while (this.current().type === "+" || this.current().type === "-") {
+                const operator = this.current().type;
+                this.position += 1;
+                const right = this.parseTerm();
+                value = operator === "+" ? value + right : value - right;
+            }
+            return value;
+        }
+
+        parseTerm() {
+            let value = this.parseUnary();
+            while (["*", "/", "%"].includes(this.current().type)) {
+                const operator = this.current().type;
+                this.position += 1;
+                const right = this.parseUnary();
+                if (operator === "*") value *= right;
+                if (operator === "/") value /= right;
+                if (operator === "%") value %= right;
+            }
+            return value;
+        }
+
+        parseUnary() {
+            if (this.accept("+")) return this.parseUnary();
+            if (this.accept("-")) return -this.parseUnary();
+            return this.parsePower();
+        }
+
+        parsePower() {
+            let value = this.parsePrimary();
+            while (this.accept("^")) {
+                value = Math.pow(value, this.parsePrimary());
+            }
+            return value;
+        }
+
+        parsePrimary() {
+            if (this.current().type === "number") {
+                const value = this.current().value;
+                this.position += 1;
+                return value;
+            }
+            if (this.current().type === "identifier") {
+                const name = this.current().value;
+                this.position += 1;
+                if (this.accept("(")) {
+                    return this.parseFunctionCall(name);
+                }
+                if (Object.hasOwn(ExpressionEvaluator.CONSTANTS, name)) {
+                    return ExpressionEvaluator.CONSTANTS[name];
+                }
+                throw new Error(`Неизвестная константа в расчете уголков: «${name}».`);
+            }
+            if (this.accept("(")) {
+                const value = this.parseExpression();
+                this.expect(")");
+                return value;
+            }
+            throw new Error("Проверьте выражение в поле «Расчет уголков».");
+        }
+
+        parseFunctionCall(name) {
+            const definition = ExpressionEvaluator.FUNCTIONS[name];
+            if (!definition) {
+                throw new Error(`Неизвестная функция в расчете уголков: «${name}».`);
+            }
+
+            const argumentsList = [];
+            if (!this.accept(")")) {
+                argumentsList.push(this.parseExpression());
+                while (this.accept(",")) {
+                    argumentsList.push(this.parseExpression());
+                }
+                this.expect(")");
+            }
+
+            if (argumentsList.length < definition.minArguments
+                || argumentsList.length > definition.maxArguments) {
+                throw new Error(`Неверное число аргументов функции «${name}».`);
+            }
+
+            const value = definition.evaluate(argumentsList);
+            if (Number.isNaN(value)) {
+                throw new Error(`Недопустимый аргумент функции «${name}».`);
+            }
+            return value;
+        }
+    }
+
+    ExpressionEvaluator.CONSTANTS = Object.freeze({
+        pi: Math.PI,
+        e: Math.E
+    });
+
+    ExpressionEvaluator.FUNCTIONS = Object.freeze({
+        abs: fixedFunction(1, ([value]) => Math.abs(value)),
+        acos: fixedFunction(1, ([value]) => Math.acos(value)),
+        asin: fixedFunction(1, ([value]) => Math.asin(value)),
+        atan: fixedFunction(1, ([value]) => Math.atan(value)),
+        ceil: fixedFunction(1, ([value]) => Math.ceil(value)),
+        cos: fixedFunction(1, ([value]) => Math.cos(value)),
+        cosh: fixedFunction(1, ([value]) => Math.cosh(value)),
+        floor: fixedFunction(1, ([value]) => Math.floor(value)),
+        ln: fixedFunction(1, ([value]) => Math.log(value)),
+        log: fixedFunction(1, ([value]) => Math.log10(value)),
+        round: fixedFunction(1, ([value]) => Math.round(value)),
+        sin: fixedFunction(1, ([value]) => Math.sin(value)),
+        sinh: fixedFunction(1, ([value]) => Math.sinh(value)),
+        tan: fixedFunction(1, ([value]) => Math.tan(value)),
+        tanh: fixedFunction(1, ([value]) => Math.tanh(value)),
+        min: variableFunction((values) => values.reduce((result, value) => Math.min(result, value))),
+        max: variableFunction((values) => values.reduce((result, value) => Math.max(result, value))),
+        sum: variableFunction((values) => values.reduce((result, value) => result + value, 0)),
+        avg: variableFunction((values) => values.reduce((result, value) => result + value, 0) / values.length),
+        random: fixedFunction(0, () => Math.random())
+    });
+
+    class BoxImageBuilder {
+        constructor(renderer, bodyLayer, shelvesLayer, titleLayer, settings) {
+            Object.assign(this, { renderer, bodyLayer, shelvesLayer, titleLayer, settings });
+            this.supportedHorizon = false;
+            this.geometry = new CabinetGeometry(false);
+        }
+
+        setBottomHorizonType(supportedHorizon) {
+            this.supportedHorizon = supportedHorizon;
+            this.geometry = new CabinetGeometry(supportedHorizon);
+            this.rebuildBoxBody();
+        }
+
+        rebuildBoxBody() {
+            this.renderer.clear(this.bodyLayer);
+            const geometry = this.geometry;
+            new RectangleImage(
+                geometry.shell.x,
+                geometry.shell.y,
+                geometry.shell.width,
+                geometry.shell.height,
+                { "stroke-width": 2 }
+            ).draw(this.renderer, this.bodyLayer);
+            new RectangleImage(...rectangleValues(geometry.topPanel)).draw(this.renderer, this.bodyLayer);
+            new RectangleImage(...rectangleValues(geometry.bottomPanel)).draw(this.renderer, this.bodyLayer);
+            new RectangleImage(...rectangleValues(geometry.leftPanel)).draw(this.renderer, this.bodyLayer);
+            new RectangleImage(...rectangleValues(geometry.rightPanel)).draw(this.renderer, this.bodyLayer);
+        }
+
+        calculateVerticalScale(realHeight) {
+            const drawableHeight = realHeight - (this.supportedHorizon ? this.settings.panelWidthMm : 0);
+            if (!(drawableHeight > 0)) {
+                throw new Error("Высота шкафа должна быть больше толщины опорного горизонта.");
+            }
+            return this.geometry.leftPanel.height / drawableHeight;
+        }
+
+        clearShelves() {
+            this.renderer.clear(this.shelvesLayer);
+        }
+
+        drawShelves(cupBoard, verticalScale) {
+            this.clearShelves();
+            const builder = new ShelfImageBuilder(
+                this.renderer,
+                this.shelvesLayer,
+                this.geometry
+            );
+            builder.buildShelvesImages(cupBoard.shelves, cupBoard.dimensionChain, verticalScale);
+        }
+
+        hasShelfGraphics() {
+            return this.shelvesLayer.childElementCount > 0;
+        }
+
+        clearTitle() {
+            this.renderer.clear(this.titleLayer);
+        }
+
+        fillTitle(itemNumber, itemHeight) {
+            const number = itemNumber.trim();
+            const height = itemHeight.trim();
+            this.clearTitle();
+            if (number && height) {
+                new TextImage(Constants.BOX_X, Constants.TITLE_Y, `Пр. ${number} H = ${height}`, {
+                    "font-size": 36,
+                    "font-weight": 700
+                }).draw(this.renderer, this.titleLayer);
+            }
+        }
+
+        drawCorners(formula, cupBoard, verticalScale) {
+            if (!formula.trim()) {
+                return;
+            }
+            if (cupBoard.dimensionChain.length === 0) {
+                throw new Error("Для расчета уголков укажите хотя бы одну полку.");
+            }
+
+            const cornerDimension = new ExpressionEvaluator().evaluate(formula);
+            const imageChain = ShelfImageBuilder.createImageDimensionChain(
+                cupBoard.dimensionChain,
+                verticalScale
+            );
+            const lastImageDistance = imageChain[imageChain.length - 1];
+            const imageTopOffset = Constants.CORNER_TOP_OFFSET_MM * verticalScale;
+            const leftPanelBottom = this.geometry.leftPanel.y + this.geometry.leftPanel.height;
+            const bottomPanelTop = this.geometry.bottomPanel.y;
+            let y = leftPanelBottom - lastImageDistance + imageTopOffset;
+
+            if (bottomPanelTop - y < Constants.CORNER_MIN_BOTTOM_OFFSET) {
+                y = bottomPanelTop - Constants.CORNER_MIN_BOTTOM_OFFSET;
+            }
+
+            const leftX = this.geometry.leftPanel.x
+                + this.geometry.leftPanel.width
+                + Constants.CORNER_SIDE_PANEL_OFFSET;
+            const rightX = this.geometry.rightPanel.x - Constants.CORNER_SIDE_PANEL_OFFSET;
+
+            new CornerImage(
+                new Dot(leftX, y),
+                Constants.CORNER_LENGTH,
+                -Constants.CORNER_LENGTH
+            ).draw(this.renderer, this.shelvesLayer);
+            new CornerImage(
+                new Dot(rightX, y),
+                -Constants.CORNER_LENGTH,
+                -Constants.CORNER_LENGTH
+            ).draw(this.renderer, this.shelvesLayer);
+            new TextImage((leftX + rightX) / 2, y - 8, formatDimension(cornerDimension), {
+                "font-size": Constants.TEXT_HEIGHT,
+                "font-weight": Constants.TEXT_BOLD ? 700 : 400,
+                "text-anchor": "middle"
+            }).draw(this.renderer, this.shelvesLayer);
+        }
+    }
+
+    class InputParser {
+        static parseRequiredHeight(value) {
+            const trimmed = value.trim();
+            if (!trimmed) return null;
+            const height = InputParser.parseNumber(trimmed, "Высота шкафа");
+            if (!(height > 0)) {
+                throw new Error("Высота шкафа должна быть больше нуля.");
+            }
+            return height;
+        }
+
+        static parseDistances(value) {
+            const trimmed = value.trim();
+            if (!trimmed) return [];
+            return trimmed
+                .split(/\s+/)
+                .map((part) => InputParser.parseNumber(part, "Расстояние до полки"))
+                .sort((left, right) => left - right);
+        }
+
+        static parseNumber(value, fieldName) {
+            const normalized = value.replace(",", ".");
+            if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(normalized)) {
+                throw new Error(`${fieldName}: «${value}» не является числом.`);
+            }
+            const number = Number(normalized);
+            if (!Number.isFinite(number)) {
+                throw new Error(`${fieldName} должно быть конечным числом.`);
+            }
+            return number;
+        }
+    }
+
+    class ControlsActions {
+        constructor(form, settings) {
+            this.form = form;
+            this.settings = settings;
+        }
+
+        clearControls() {
+            this.form.querySelectorAll("textarea, input[type='text']")
+                .forEach((control) => { control.value = ""; });
+            this.setDefaultPanelWidth();
+        }
+
+        setDefaultPanelWidth() {
+            this.settings.panelWidthMm = 18;
+            const defaultRadio = this.form.querySelector("input[name='panel-width'][value='18']");
+            if (defaultRadio) defaultRadio.checked = true;
+        }
+    }
+
+    class Controller {
+        constructor(documentRef) {
+            this.document = documentRef;
+            this.form = documentRef.querySelector("#controls-form");
+            this.supportedHorizon = documentRef.querySelector("#supported-horizon");
+            this.itemNumber = documentRef.querySelector("#item-number");
+            this.boxHeight = documentRef.querySelector("#box-height");
+            this.shelfDistances = documentRef.querySelector("#shelf-distances");
+            this.cornerFormula = documentRef.querySelector("#corner-formula");
+            this.clearButton = documentRef.querySelector("#clear-button");
+            this.copyButton = documentRef.querySelector("#copy-button");
+            this.status = documentRef.querySelector("#form-status");
+            this.settings = new AppSettings();
+            this.controlsActions = new ControlsActions(this.form, this.settings);
+            this.hasCopyableDrawing = false;
+            this.copyFeedbackTimer = null;
+
+            const svg = documentRef.querySelector("#drawing");
+            const bodyLayer = documentRef.querySelector("#box-body-layer");
+            const shelvesLayer = documentRef.querySelector("#shelves-layer");
+            const titleLayer = documentRef.querySelector("#title-layer");
+            this.drawingViewport = new DrawingViewport(
+                documentRef.querySelector(".drawing-pane"),
+                svg
+            );
+            this.drawingClipboard = new DrawingClipboard(
+                svg,
+                [bodyLayer, shelvesLayer, titleLayer]
+            );
+            this.imageBuilder = new BoxImageBuilder(
+                new SvgRenderer(svg),
+                bodyLayer,
+                shelvesLayer,
+                titleLayer,
+                this.settings
+            );
+        }
+
+        initialize() {
+            this.drawingViewport.initialize();
+            this.controlsActions.setDefaultPanelWidth();
+            this.imageBuilder.clearTitle();
+            this.imageBuilder.setBottomHorizonType(false);
+
+            this.form.addEventListener("submit", (event) => {
+                event.preventDefault();
+                if (this.buildShelves()) {
+                    this.imageBuilder.fillTitle(this.itemNumber.value, this.boxHeight.value);
+                    this.hasCopyableDrawing = Boolean(this.boxHeight.value.trim());
+                    this.copyButton.disabled = !this.hasCopyableDrawing;
+                    if (this.hasCopyableDrawing) {
+                        this.copyDrawing();
+                    }
+                }
+            });
+
+            this.clearButton.addEventListener("click", () => {
+                this.imageBuilder.clearShelves();
+                this.imageBuilder.clearTitle();
+                this.controlsActions.clearControls();
+                this.hasCopyableDrawing = false;
+                this.copyButton.disabled = true;
+                this.copyButton.textContent = "Копировать";
+                this.setStatus("");
+                this.itemNumber.focus();
+            });
+
+            this.copyButton.addEventListener("click", () => {
+                this.copyDrawing();
+            });
+
+            this.supportedHorizon.addEventListener("change", () => {
+                this.imageBuilder.setBottomHorizonType(this.supportedHorizon.checked);
+                this.rebuildShelves();
+            });
+
+            this.form.querySelectorAll("input[name='panel-width']").forEach((radio) => {
+                radio.addEventListener("change", () => {
+                    if (!radio.checked) return;
+                    this.settings.panelWidthMm = Number(radio.value);
+                    this.rebuildShelves();
+                });
+            });
+        }
+
+        rebuildShelves() {
+            if (this.imageBuilder.hasShelfGraphics()) {
+                this.buildShelves();
+            }
+        }
+
+        buildShelves() {
+            this.setStatus("");
+            try {
+                const height = InputParser.parseRequiredHeight(this.boxHeight.value);
+                if (height === null) {
+                    this.imageBuilder.clearShelves();
+                    return true;
+                }
+
+                const distances = InputParser.parseDistances(this.shelfDistances.value);
+                const verticalScale = this.imageBuilder.calculateVerticalScale(height);
+                const cupBoard = new CupBoard(
+                    height,
+                    distances,
+                    this.supportedHorizon.checked,
+                    this.settings.panelWidthMm
+                );
+
+                this.imageBuilder.drawShelves(cupBoard, verticalScale);
+                this.imageBuilder.drawCorners(this.cornerFormula.value, cupBoard, verticalScale);
+                return true;
+            } catch (error) {
+                this.setStatus(error instanceof Error ? error.message : String(error));
+                return false;
+            }
+        }
+
+        copyDrawing() {
+            if (!this.hasCopyableDrawing) {
+                return;
+            }
+
+            this.clearCopyFeedback();
+            this.copyButton.disabled = true;
+            this.copyButton.textContent = "Копирование…";
+
+            this.drawingClipboard.copy()
+                .then(() => {
+                    this.setStatus("Изображение скопировано в буфер обмена.", "success");
+                    this.showCopyFeedback("Скопировано");
+                })
+                .catch(() => {
+                    this.setStatus(
+                        "Не удалось скопировать PNG. Разрешите браузеру доступ к буферу обмена и нажмите «Копировать».",
+                        "error"
+                    );
+                    this.showCopyFeedback("Не скопировано");
+                });
+        }
+
+        showCopyFeedback(label) {
+            this.copyButton.textContent = label;
+            this.copyFeedbackTimer = setTimeout(() => {
+                this.copyButton.textContent = "Копировать";
+                this.copyButton.disabled = !this.hasCopyableDrawing;
+                this.copyFeedbackTimer = null;
+            }, 1400);
+        }
+
+        clearCopyFeedback() {
+            if (this.copyFeedbackTimer !== null) {
+                clearTimeout(this.copyFeedbackTimer);
+                this.copyFeedbackTimer = null;
+            }
+        }
+
+        setStatus(message, kind = "error") {
+            this.status.textContent = message;
+            if (message) {
+                this.status.dataset.kind = kind;
+            } else {
+                delete this.status.dataset.kind;
+            }
+        }
+    }
+
+    function fixedFunction(argumentCount, evaluate) {
+        return Object.freeze({
+            minArguments: argumentCount,
+            maxArguments: argumentCount,
+            evaluate
+        });
+    }
+
+    function variableFunction(evaluate) {
+        return Object.freeze({
+            minArguments: 1,
+            maxArguments: Number.POSITIVE_INFINITY,
+            evaluate
+        });
+    }
+
+    function rectangleValues(rectangle) {
+        return [rectangle.x, rectangle.y, rectangle.width, rectangle.height];
+    }
+
+    function formatDimension(value) {
+        const rounded = Math.round((value + Number.EPSILON) * 10) / 10;
+        const normalized = Object.is(rounded, -0) ? 0 : rounded;
+        return Number.isInteger(normalized)
+            ? String(normalized)
+            : normalized.toLocaleString("ru-RU", {
+                minimumFractionDigits: 1,
+                maximumFractionDigits: 1,
+                useGrouping: false
+            });
+    }
+
+    globalThis.BoxCalc = Object.freeze({
+        Constants,
+        ShelfType,
+        AppSettings,
+        SvgRenderer,
+        DrawingViewport,
+        DrawingClipboard,
+        GraphicImage,
+        Dot,
+        AxisLine,
+        HLine,
+        VLine,
+        PolylineImage,
+        RectangleImage,
+        CircleImage,
+        TextImage,
+        CornerImage,
+        Shelf,
+        TopShelf,
+        MiddleShelf,
+        BottomShelf,
+        SingleShelf,
+        CupBoard,
+        CabinetGeometry,
+        ShelfImage,
+        TopShelfImage,
+        MiddleShelfImage,
+        BottomShelfImage,
+        SingleShelfImage,
+        ShelfImageBuilder,
+        ExpressionEvaluator,
+        BoxImageBuilder,
+        InputParser,
+        ControlsActions,
+        Controller,
+        formatDimension
+    });
+
+    if (typeof document !== "undefined") {
+        new Controller(document).initialize();
+    }
+})();
+</script>
+</body>
+</html>
