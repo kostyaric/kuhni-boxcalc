@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Group;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import org.stilkuhni.controls.ControlsActions;
@@ -12,15 +13,11 @@ import org.stilkuhni.ui.BoxImageBuilder;
 
 public class App extends Application {
 
-
-    public static void main(String[] args) {
-        Application.launch(args);
-    }
-
     @Override
     public void start(Stage stage) throws Exception {
 
         stage.setTitle(Constants.TITLE);
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/icons/boxcalc.png")));
 
         Parent content = FXMLLoader.load(getClass().getResource("/fxml/mainstyle.fxml"));
         Scene scene = new Scene(content);
